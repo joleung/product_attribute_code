@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Product Attribute Value List View to show Code column -->
+    <record id="product_attribute_value_list_inherit_code" model="ir.ui.view">
+        <field name="name">product.attribute.value.list.inherit.code</field>
+        <field name="model">product.attribute.value</field>
+        <field name="inherit_id" ref="product.product_attribute_value_list"/>
+        <field name="arch" type="xml">
+            <!-- Add code column after name -->
+            <field name="name" position="after">
+                <field name="code" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Inherit Product Attribute Form View to show Code in embedded list -->
+    <record id="product_attribute_view_form_inherit_code" model="ir.ui.view">
+        <field name="name">product.attribute.form.inherit.code</field>
+        <field name="model">product.attribute</field>
+        <field name="inherit_id" ref="product.product_attribute_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Add code field in the value_ids editable list -->
+            <xpath expr="//field[@name='value_ids']/list/field[@name='name']" position="after">
+                <field name="code" placeholder="e.g., S01, M01, L01"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
